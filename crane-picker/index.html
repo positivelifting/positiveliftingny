@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Crane Picker — What Crane Do I Need? — Positive Lifting</title>
+  <meta name="description" content="The Crane Picker names a starting machine from Positive Lifting’s current fleet, based on the job, the site, and the load. Not a lift plan." />
+  <link rel="canonical" href="https://positiveliftingny.com/crane-picker/" />
+  <link rel="icon" href="../assets/web/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/web/favicon.png" />
+  <link rel="stylesheet" href="../styles.css?v=13" />
+</head>
+<body class="inner-page helper-page">
+  <header class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="../" aria-label="Positive Lifting home">
+        <img src="../assets/web/logo.png" alt="Positive Lifting — 24/7 cranes and knuckleboom service" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="../projects/">Work</a></li>
+        <li><a href="../services/">Services</a></li>
+        <li><a href="../fleet/">Fleet</a></li>
+        <li><a href="../crane-picker/" aria-current="page">Crane picker</a></li>
+        <li><a href="../permits/">Permits</a></li>
+      </ul>
+      <a class="btn btn-primary nav-cta" href="../quote/">Request a lift quote</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" id="menuBtn">
+        <span></span>
+      </button>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="../projects/">Work</a>
+      <a href="../services/">Services</a>
+      <a href="../fleet/">Fleet</a>
+      <a href="../crane-picker/">Crane picker</a>
+      <a href="../permits/">Permits &amp; lift plans</a>
+      <a href="../#process">How it works</a>
+      <a href="../#reviews">Reviews</a>
+      <a href="../#area">Service area</a>
+      <a class="btn btn-primary" href="../quote/">Request a lift quote</a>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="kicker">Crane picker</p>
+        <h1>What crane do I need?</h1>
+        <p class="lede">Answer a few questions — including the weight and height if you know them — and we’ll name a starting machine from the current fleet of knuckleboom trucks and mobile cranes. It is a starting point for a conversation, not a lift plan.</p>
+      </div>
+    </section>
+    <section class="page-body">
+      <div class="wrap helper-grid">
+        <form class="helper-form" id="helperForm" autocomplete="off" data-lpignore="true">
+          <p class="hint">This form names a starting machine from the current fleet. It is not a lift plan, and it does not assign a crane to your job. The office confirms the machine against the load chart after they see the site, the load, and the permits.</p>
+          <div class="field">
+            <label for="job">What are you lifting?</label>
+            <select id="job" name="job" autocomplete="off">
+              <option value="">Select one</option>
+              <option value="hvac">HVAC, roofing, or rooftop equipment</option>
+              <option value="facade">Glass, windows, or facade panels</option>
+              <option value="highrise">Steel, concrete, or high-rise materials</option>
+              <option value="mechanical">A generator, vault, or heavy machine</option>
+              <option value="event">Stage, tent, or event structure</option>
+              <option value="vehicle">A vehicle</option>
+              <option value="sculpture">A sculpture or artwork</option>
+              <option value="waterfront">Cargo or equipment at a waterfront yard</option>
+              <option value="other">Something else / not sure</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="access">How tight is the setup?</label>
+            <select id="access" name="access" autocomplete="off">
+              <option value="">Select one</option>
+              <option value="street">Street setup with room for outriggers</option>
+              <option value="tight">Sidewalk or a tight city street</option>
+              <option value="overhead">Limited overhead, or under tracks</option>
+              <option value="open">Open yard or job-site pad</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="weight">Load weight</label>
+            <div class="unit-row">
+              <input id="weight" name="weight" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 4000" autocomplete="off" />
+              <select id="unit" name="unit" aria-label="Weight unit" autocomplete="off">
+                <option value="lb" selected>lb</option>
+                <option value="ton">ton</option>
+              </select>
+            </div>
+            <label class="unsure" for="weightUnsure"><input type="checkbox" id="weightUnsure" name="weightUnsure" autocomplete="off" /> I’m not sure</label>
+          </div>
+          <div class="field">
+            <label for="heightFt">Lift height (ft)</label>
+            <input id="heightFt" name="heightFt" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 50" autocomplete="off" />
+            <label class="unsure" for="heightUnsure"><input type="checkbox" id="heightUnsure" name="heightUnsure" autocomplete="off" /> I’m not sure</label>
+          </div>
+          <div class="field">
+            <label for="reachFt">Distance from the crane to where the load goes (ft)</label>
+            <p class="field-note">Measure from where the crane will sit, usually the center of the street, not from the building facade. <span class="pin-note">(the crane’s center pin)</span></p>
+            <input id="reachFt" name="reachFt" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional, e.g. 25" autocomplete="off" />
+          </div>
+          <button class="btn btn-primary" type="submit">See suggestion</button>
+        </form>
+        <div class="helper-result" id="helperResult">
+          <p class="helper-placeholder">Answer the questions on the left, then select “See suggestion.”</p>
+        </div>
+        <div class="picker-fleet">
+          <h2>Machines this picker chooses from</h2>
+          <p class="picker-fleet-kicker">Knuckleboom trucks</p>
+          <p class="picker-fleet-list"><a href="../fleet/fassi-2150/">Fassi 2150</a><a href="../fleet/fassi-2350/">Fassi 2350</a><a href="../fleet/cormach-150000/">Cormach 150000</a></p>
+          <p class="picker-fleet-kicker">Mobile cranes</p>
+          <p class="picker-fleet-list"><a href="../fleet/grove-gmk-3050-lb/">Grove GMK 3050 LB</a><a href="../fleet/grove-gmk-3050-b/">Grove GMK 3050 B</a><a href="../fleet/liebherr-ltm-1100-4-2/">Liebherr LTM 1100-4.2</a><a href="../fleet/liebherr-ltm-1250/">Liebherr LTM 1250</a><a href="../fleet/liebherr-ltm-1300-6-3/">Liebherr LTM 1300-6.3</a></p>
+          <p class="picker-fleet-note">The office confirms the machine against the load chart after they see the site. Figures are not listed here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="../" aria-label="Positive Lifting home">
+            <img src="../assets/web/logo.png" alt="Positive Lifting" />
+          </a>
+          <p>Longhorn Corp dba Positive Lifting. 24/7 mobile crane and knuckleboom service in New York City and New Jersey.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <p><a href="../projects/">Projects</a></p>
+          <p><a href="../services/">Services</a></p>
+          <p><a href="../fleet/">The fleet</a></p>
+          <p><a href="../crane-picker/">What crane do I need?</a></p>
+          <p><a href="../permits/">Permits &amp; lift plans</a></p>
+          <p><a href="../quote/">Request a lift quote</a></p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a href="tel:+13478447160">347-844-7160</a></p>
+          <p><a href="mailto:office@positivelifting.com">office@positivelifting.com</a></p>
+          <p><a href="https://wa.me/13478447160">WhatsApp</a></p>
+          <p class="yards">162 Scott Ave, Brooklyn, NY 11237</p>
+          <p>76-18 Queens Boulevard, Elmhurst, NY 11373</p>
+        </div>
+      </div>
+      <div class="legal">
+        Longhorn Corp dba Positive Lifting.
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" aria-label="Quick contact">
+    <a class="btn btn-ghost" href="tel:+13478447160">Call</a>
+    <a class="btn btn-primary" href="../quote/">Get a quote</a>
+  </div>
+  <script>
+    (function () {
+
+      if (/[?&]shot=1/.test(location.search)) {
+        document.body.classList.add('shot');
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+      var nav = document.getElementById('nav');
+      if (nav) {
+        var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24 || document.body.classList.contains('project-page') || document.body.classList.contains('inner-page')); };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+      var btn = document.getElementById('menuBtn');
+      var panel = document.getElementById('mobilePanel');
+      if (btn && panel) {
+        btn.addEventListener('click', function () {
+          var open = document.body.classList.toggle('nav-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        });
+        panel.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            document.body.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+
+var form = document.getElementById('helperForm');
+      var out = document.getElementById('helperResult');
+      if (!form || !out) return;
+
+      var GMK3050LB = {name:'Grove GMK 3050 LB', href:'../fleet/grove-gmk-3050-lb/'};
+      var GMK3050B = {name:'Grove GMK 3050 B', href:'../fleet/grove-gmk-3050-b/'};
+      var LTM1100 = {name:'Liebherr LTM 1100-4.2', href:'../fleet/liebherr-ltm-1100-4-2/'};
+      var LTM1250 = {name:'Liebherr LTM 1250', href:'../fleet/liebherr-ltm-1250/'};
+      var LTM1300 = {name:'Liebherr LTM 1300-6.3', href:'../fleet/liebherr-ltm-1300-6-3/'};
+      var FASSI2150 = {name:'Fassi 2150', href:'../fleet/fassi-2150/'};
+      var FASSI2350 = {name:'Fassi 2350', href:'../fleet/fassi-2350/'};
+      var CORMACH = {name:'Cormach 150000', href:'../fleet/cormach-150000/'};
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);
+        });
+      }
+      function parseNum(v) {
+        if (v == null || v === '') return null;
+        var n = parseFloat(String(v).replace(/,/g, ''));
+        if (!isFinite(n) || n < 0) return null;
+        return n;
+      }
+      function formatNum(n) {
+        return Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+      function formatWeight(n, unit) {
+        if (unit === 'ton') return formatNum(n) + (n === 1 ? ' ton' : ' tons');
+        return formatNum(n) + ' lb';
+      }
+      function modelBlock(data, best, next) {
+        var html = '';
+        if (best) {
+          html += '<div class="machine-pills best-pick"><a href="' + best.href + '">' + esc(best.name) + '</a></div>';
+        }
+        if (next) {
+          var lbl = (data && data.nextLabel) ? data.nextLabel : 'Next size up if needed: ';
+          html += '<p class="next-up">' + lbl + '<a href="' + next.href + '">' + esc(next.name) + '</a></p>';
+        }
+        return html;
+      }
+      function enteredHtml(state) {
+        var parts = [];
+        if (state.wUnsure || state.weight == null) parts.push('weight not sure');
+        else parts.push(formatWeight(state.weight, state.unit));
+        if (state.hUnsure || state.heightFt == null) parts.push('height not sure');
+        else parts.push(formatNum(state.heightFt) + ' ft high');
+        if (state.reachFt == null) parts.push('distance not given');
+        else parts.push(formatNum(state.reachFt) + ' ft from where the crane would sit, usually the center of the street — not from the building facade');
+        return '<p class="entered-summary"><strong>You entered:</strong> ' + esc(parts.join('; ')) + '.</p>';
+      }
+
+      function render(data, state) {
+        out.innerHTML =
+          '<p class="suggestion-kicker">Starting suggestion</p>' +
+          '<h2>' + data.title + '</h2>' +
+          enteredHtml(state) +
+          (data.callConfirm ? '<p class="call-confirm">Call us to confirm. The office needs to review this weight, height, distance, or setup before a machine is locked in. The office confirms against the actual load chart. A lift plan is required.</p>' : '') +
+          '<p>' + data.lead + '</p>' +
+          modelBlock(data, data.best, data.next) +
+          (data.extra || '') +
+          '<p class="disclaimer">This is a starting suggestion, not a lift plan and not a promise that a particular machine will be assigned. The office confirms the machine against the actual load chart after they see the site, the load, and the permits. A lift plan is required. Any numbers used here are only a rough starting point — they are not a load chart, and they are not a published capacity. Call 347-844-7160 or request a quote.</p>' +
+          '<div class="page-cta">' +
+            '<a class="btn btn-primary" href="../quote/">Request a lift quote</a>' +
+            '<a class="btn btn-ghost" href="tel:+13478447160">Call 347-844-7160</a>' +
+          '</div>';
+      }
+
+      function readState() {
+        var wUnsure = !!(form.weightUnsure && form.weightUnsure.checked);
+        var hUnsure = !!(form.heightUnsure && form.heightUnsure.checked);
+        var unit = (form.unit && form.unit.value) || 'lb';
+        var weight = wUnsure ? null : parseNum(form.weight && form.weight.value);
+        var heightFt = hUnsure ? null : parseNum(form.heightFt && form.heightFt.value);
+        var reachFt = parseNum(form.reachFt && form.reachFt.value);
+        var weightLb = weight == null ? null : (unit === 'ton' ? weight * 2000 : weight);
+        return {
+          job: form.job.value,
+          access: form.access.value,
+          unit: unit,
+          weight: weight,
+          weightLb: weightLb,
+          wUnsure: wUnsure,
+          heightFt: heightFt,
+          hUnsure: hUnsure,
+          reachFt: reachFt
+        };
+      }
+
+      function requiredBoomFt(s) {
+        if (s.heightFt == null || s.reachFt == null) return null;
+        return Math.sqrt(s.heightFt * s.heightFt + s.reachFt * s.reachFt);
+      }
+
+      var R2150 = [[15.6,63272],[23.3,40829],[31.3,29067],[39.7,21847],[48.1,17284],[56.4,14021],[64.7,11706],[72.5,10207],[80.4,9039]];
+      var M2150 = 81.5;
+      var R2350 = [[14.4,66138],[20.2,49923],[28.25,33598],[36.25,24394],[44.6,18375],[53,14418],[61.3,11706],[69.75,9656],[77.6,8190],[85.5,7087],[93.2,6305],[102.3,5313]];
+      var M2350 = 102.3;
+
+      function rowCap(points, radius, maxR) {
+        if (radius == null || radius > maxR) return null;
+        if (radius <= points[0][0]) return points[0][1];
+        var last = points[points.length - 1];
+        if (radius > last[0]) return radius <= maxR ? last[1] : null;
+        var i;
+        for (i = 0; i < points.length; i++) {
+          if (points[i][0] >= radius) return points[i][1];
+        }
+        return null;
+      }
+
+      function knuckleFits(points, maxR, s) {
+        if (s.heightFt != null && s.heightFt > 100) return false;
+        if (s.weightLb == null) return false;
+        var boom = requiredBoomFt(s);
+        if (boom == null) return false;
+        var cap = rowCap(points, boom, maxR);
+        if (cap == null) return false;
+        return s.weightLb <= 0.9 * cap;
+      }
+
+      function knuckleRuledOut(s) {
+        if (s.heightFt != null && s.heightFt > 100) return 'nyc';
+        if (s.weightLb == null || requiredBoomFt(s) == null) return null;
+        if (knuckleFits(R2150, M2150, s) || knuckleFits(R2350, M2350, s)) return null;
+        return 'geometry';
+      }
+
+      function requiredCraneBoom(s) {
+        if (s.heightFt == null || s.reachFt == null) return null;
+        var rise = s.heightFt + 12 - 8;
+        return Math.sqrt(rise * rise + s.reachFt * s.reachFt);
+      }
+
+      function craneRowCap(points, radius) {
+        if (radius == null) return null;
+        if (radius <= points[0][0]) return points[0][1];
+        var last = points[points.length - 1];
+        if (radius > last[0]) return null;
+        var i;
+        for (i = 0; i < points.length; i++) {
+          if (points[i][0] >= radius) return points[i][1];
+        }
+        return null;
+      }
+
+      function named(model, jib) {
+        return jib ? {name: model.name + ' with jib', href: model.href} : model;
+      }
+
+      var MOBILE = [
+        {model: GMK3050LB, jib: false, tip: 165, rig: 1000, cls: 'mid', rows: [[30,18000],[50,11800],[70,8600],[100,4600],[120,2600]]},
+        {model: GMK3050B, jib: false, tip: 145, rig: 1000, cls: 'mid', rows: [[40,16400],[60,11800],[80,8000],[100,5000],[120,3000]]},
+        {model: GMK3050B, jib: true, tip: 175, rig: 1000, cls: 'mid', rows: [[40,9400],[60,8200],[80,6600],[100,5000],[120,3000],[140,1400]]},
+        {model: GMK3050B, jib: true, tip: 195, rig: 1000, cls: 'mid', rows: [[40,5600],[60,5400],[80,5000],[100,4400],[120,3200],[140,1800]]},
+        {model: LTM1100, jib: false, tip: 200, rig: 2000, cls: 'mid', rows: [[40,23500],[60,22000],[80,14800],[100,9400],[120,5800],[150,2300]]},
+        {model: LTM1100, jib: true, tip: 235, rig: 2000, cls: 'mid', rows: [[40,12400],[60,12300],[80,11900],[100,10300],[120,6300],[140,3400]]},
+        {model: LTM1100, jib: true, tip: 265, rig: 2000, cls: 'mid', rows: [[60,7500],[80,7200],[100,7100],[120,7100],[160,2600]]},
+        {model: LTM1250, jib: false, tip: 200, rig: 3000, cls: 'large', rows: [[40,53900],[60,46900],[80,39400],[100,33000],[120,27700],[150,21600]]},
+        {model: LTM1250, jib: true, tip: 240, rig: 3000, cls: 'large', rows: [[60,28500],[80,27100],[100,23900],[120,20700],[140,17900]]},
+        {model: LTM1250, jib: true, tip: 270, rig: 3000, cls: 'large', rows: [[60,14100],[80,13700],[100,13000],[120,12200],[240,6500]]},
+        {model: LTM1300, jib: false, tip: 255, rig: 3000, cls: 'large', rows: [[60,29200],[80,26800],[100,23600],[120,20800],[140,18400]]},
+        {model: LTM1300, jib: true, tip: 285, rig: 3000, cls: 'large', rows: [[60,15900],[80,15600],[100,14500],[120,12900],[260,3000]]},
+        {model: LTM1300, jib: true, tip: 305, rig: 3000, cls: 'large', rows: [[60,10400],[80,10400],[100,10300],[120,10000],[260,3200]]},
+        {model: LTM1300, jib: true, tip: 380, rig: 3000, cls: 'large', rows: [[100,6500],[120,6000],[220,5800]]}
+      ];
+
+      function configFits(cfg, s) {
+        if (s.weightLb == null) return false;
+        var boom = requiredCraneBoom(s);
+        if (boom == null) return false;
+        if (cfg.tip < boom + 5) return false;
+        var cap = craneRowCap(cfg.rows, s.reachFt);
+        if (cap == null) return false;
+        return cap >= (s.weightLb + cfg.rig) / 0.9;
+      }
+
+      function tipOk(cfg, s) {
+        var boom = requiredCraneBoom(s);
+        return boom != null && cfg.tip >= boom + 5;
+      }
+
+      function pickFrom(list, s) {
+        var i, next, best = null;
+        for (i = 0; i < list.length; i++) {
+          if (configFits(list[i], s)) {
+            if (!best) best = list[i];
+            else if (!next && list[i].model !== best.model) { next = list[i]; break; }
+          }
+        }
+        return {best: best, next: next};
+      }
+
+      function pickMobile(s) {
+        if (s.weightLb == null || requiredCraneBoom(s) == null) {
+          return {best: GMK3050B, next: LTM1100, cls: 'mid', incomplete: true};
+        }
+        var found = pickFrom(MOBILE, s);
+        var best = found.best, next = found.next, overCap = false;
+        if (!best) {
+          overCap = true;
+          var i, cfg, cap, score, bestScore = -1, bestIdx = -1;
+          for (i = 0; i < MOBILE.length; i++) {
+            cfg = MOBILE[i];
+            if (!tipOk(cfg, s)) continue;
+            cap = craneRowCap(cfg.rows, s.reachFt);
+            score = cap == null ? -1 : cap / ((s.weightLb + cfg.rig) / 0.9);
+            if (score > bestScore) { best = cfg; bestScore = score; bestIdx = i; }
+          }
+          if (!best) { best = MOBILE[MOBILE.length - 1]; bestIdx = MOBILE.length - 1; }
+          for (i = bestIdx + 1; i < MOBILE.length; i++) {
+            if (MOBILE[i].model !== best.model && tipOk(MOBILE[i], s)) { next = MOBILE[i]; break; }
+          }
+        }
+        return {
+          best: named(best.model, best.jib),
+          next: next ? named(next.model, next.jib) : null,
+          cls: best.cls,
+          jib: !!best.jib,
+          overCap: overCap
+        };
+      }
+
+      function any3050Fits(s) {
+        var i;
+        for (i = 0; i < MOBILE.length; i++) {
+          if ((MOBILE[i].model === GMK3050LB || MOBILE[i].model === GMK3050B) && configFits(MOBILE[i], s)) return true;
+        }
+        return false;
+      }
+
+      function pickKnuckle(s) {
+        var crane = pickMobile(s);
+        if (knuckleFits(R2150, M2150, s)) {
+          return {best: FASSI2150, next: crane.best, cls: 'knuckle', nextLabel: 'If a mobile crane is needed: '};
+        }
+        if (knuckleFits(R2350, M2350, s)) {
+          return {best: FASSI2350, next: crane.best, cls: 'knuckle', nextLabel: 'If a mobile crane is needed: '};
+        }
+        return null;
+      }
+
+      function shouldPreferKnuckle(s) {
+        if (s.job === 'vehicle' || s.job === 'sculpture' || s.job === 'waterfront') return false;
+        if (s.access === 'tight' || s.access === 'overhead') return true;
+        if (s.job === 'hvac' || s.job === 'facade') return true;
+        if (s.access === 'street' || s.access === 'open') {
+          return any3050Fits(s);
+        }
+        return false;
+      }
+
+      function modelTitle(callConfirm, best) {
+        var name = best ? best.name : 'a machine from the current fleet';
+        return callConfirm
+          ? 'Call us to confirm — start with a ' + name
+          : 'Start with a ' + name;
+      }
+
+      function classLead(cls, best, next) {
+        var lead;
+        if (cls === 'knuckle') {
+          lead = 'A knuckleboom is the right class for this setup. The ' + best.name + ' is the smallest machine in the current fleet that fits these numbers as a starting point.';
+        } else if (cls === 'large') {
+          lead = 'This lift is in the larger all-terrain class. The ' + best.name + ' is the smallest machine in the current fleet that fits these numbers as a starting point.';
+        } else {
+          lead = 'A mid-size all-terrain crane is the right class here. The ' + best.name + ' is the smallest machine in the current fleet that fits these numbers as a starting point.';
+        }
+        if (next && cls !== 'knuckle') {
+          lead += ' If the office needs more reach or a different setup, the next size is a ' + next.name + '.';
+        }
+        return lead;
+      }
+
+      function suggest() {
+        var s = readState();
+        if (!s.job && !s.access && s.weightLb == null && !s.wUnsure && s.heightFt == null && !s.hUnsure && s.reachFt == null) {
+          out.innerHTML = '<p class="helper-placeholder">Answer the questions on the left, then select “See suggestion.”</p>';
+          return;
+        }
+
+        var tight = s.access === 'tight' || s.access === 'overhead';
+        var open = s.access === 'street' || s.access === 'open';
+        var knuckleOut = knuckleRuledOut(s);
+        var limitedOverhead = s.access === 'overhead';
+        var kPick = pickKnuckle(s);
+        var preferKnuckle = !!(kPick && shouldPreferKnuckle(s));
+        if (s.job === 'vehicle' || s.job === 'sculpture' || s.job === 'waterfront') preferKnuckle = false;
+        var pick = preferKnuckle ? kPick : pickMobile(s);
+        if (!pick) pick = pickMobile(s);
+
+        var review = (s.weightLb != null && s.weightLb >= 22000) ||
+          (s.heightFt != null && s.heightFt > 280) ||
+          (knuckleOut && tight) ||
+          (limitedOverhead && knuckleOut) ||
+          !!pick.stretched ||
+          s.wUnsure || s.hUnsure ||
+          (s.job === 'waterfront');
+
+        var nycNote = ' In New York City, knuckleboom and boom-truck height is capped at 100 feet in all five boroughs, so a lift taller than that starts with a mobile crane.';
+        var geometryNote = ' With this height and distance from where the crane would sit, a knuckleboom is not the starting point.';
+        var leadPrefix = '';
+
+        if (s.job === 'vehicle') {
+          leadPrefix = 'High-value vehicle lifts are usually a mobile-crane job with purpose-built rigging. The Audi rooftop reveal used a mobile crane, vehicle rigging, and a spreader beam at night in a tight urban setting.';
+          if (knuckleOut === 'nyc') leadPrefix += nycNote;
+          leadPrefix += ' ';
+        } else if (s.job === 'sculpture') {
+          leadPrefix = 'Large sculpture work is usually a mobile-crane job with custom rigging for an irregular load. The night sculpture installation used a mobile crane and an experienced rigging crew. ';
+          if (knuckleOut === 'nyc') leadPrefix += nycNote + ' ';
+        } else if (s.job === 'event') {
+          if (knuckleOut) {
+            leadPrefix = 'Festival and event work can use both machine classes, but with the height or distance you entered a knuckleboom is not the starting point.';
+            if (knuckleOut === 'nyc') leadPrefix += nycNote;
+            leadPrefix += ' Electric Zoo used mobile cranes for heavier staging sections. Governors Ball included tents, staging, and tight-access lifts. ';
+          } else if (preferKnuckle) {
+            leadPrefix = 'Festival and event work often uses both classes on the same site. For a tighter setup, a knuckleboom is the usual starting point. Electric Zoo and Governors Ball used a mix of machines for stages, lighting, and tents. ';
+          } else {
+            leadPrefix = 'Festival and event work often uses both classes on the same site. With room to set a mobile crane, start with the smallest all-terrain that fits. Electric Zoo and Governors Ball used a mix of machines for stages, lighting, and tents. ';
+          }
+        } else if (s.job === 'waterfront') {
+          leadPrefix = 'Waterfront yards can still be tight, but they often have room for an all-terrain crane. The New York Waterway job at Mill Basin used a Liebherr LTM all-terrain crane to unload vessels, steel, and equipment from a cargo ship. ';
+          if (knuckleOut) leadPrefix += 'With these numbers, a knuckleboom is not the starting point. ';
+          if (knuckleOut === 'nyc') leadPrefix += nycNote + ' ';
+        } else if (limitedOverhead && knuckleOut) {
+          leadPrefix = 'Limited overhead or a site under tracks often rules out a mobile crane — at the NYPD 60th Precinct, a mobile crane was not an option under the MTA tracks, and Fassi 2150 knucklebooms made a tandem pick.';
+          leadPrefix += (knuckleOut === 'nyc' ? nycNote : geometryNote);
+          leadPrefix += ' With the numbers you entered, this form will not start with a knuckleboom, and a mobile crane may still be impossible on this site. If a legal mobile-crane setup exists, ';
+        } else if (knuckleOut) {
+          if (tight) leadPrefix = 'Tight sidewalks often start with a knuckleboom, but not for this lift. ';
+          leadPrefix += (knuckleOut === 'nyc' ? nycNote : geometryNote) + ' ';
+        } else if (preferKnuckle) {
+          leadPrefix = 'When a mobile crane cannot get a legal setup — limited overhead, a site under tracks, or a very tight sidewalk — a knuckleboom is usually the starting point. At the NYPD 60th Precinct, a mobile crane was not an option under the MTA tracks, and Fassi 2150 knucklebooms made a tandem pick to place an emergency generator. ';
+        } else if (tight) {
+          leadPrefix = 'Tight streets and sidewalk setups often favor a knuckleboom because it occupies less of the block. If there is room for outriggers on the street, a mid-size all-terrain crane can also be the right machine. ';
+        }
+
+        var lead = leadPrefix + classLead(pick.cls, pick.best, pick.next);
+        if (tight && preferKnuckle) {
+          lead += ' On a tight sidewalk, the office has to confirm a legal setup — a starting suggestion like this assumes a full outrigger spread.';
+        }
+        if (tight && !preferKnuckle) {
+          lead += ' On a tight sidewalk, the office has to confirm whether there is a legal place to set a mobile crane.';
+        }
+        if (limitedOverhead && knuckleOut) {
+          lead += ' The office has to review the setup, the load, and the permits.';
+        }
+        if (preferKnuckle) {
+          lead += ' The Cormach 150000 is also in the knuckleboom fleet.';
+        }
+
+        var highHook = s.heightFt != null && s.heightFt > 100;
+        var callConfirm = review || tight || (limitedOverhead && knuckleOut) || !!pick.jib || highHook || !!pick.overCap || !!pick.incomplete;
+        var data = {
+          title: modelTitle(callConfirm, pick.best),
+          lead: lead,
+          best: pick.best,
+          next: pick.next,
+          nextLabel: pick.nextLabel,
+          callConfirm: callConfirm
+        };
+        render(data, s);
+      }
+
+      function bindUnsure(checkId, inputId) {
+        var c = document.getElementById(checkId);
+        var i = document.getElementById(inputId);
+        if (!c || !i) return;
+        var sync = function () {
+          i.disabled = c.checked;
+          if (c.checked) i.value = '';
+        };
+        c.addEventListener('change', sync);
+        i.addEventListener('input', function () {
+          if (i.value) {
+            c.checked = false;
+            i.disabled = false;
+          }
+        });
+        sync();
+      }
+      bindUnsure('weightUnsure', 'weight');
+      bindUnsure('heightUnsure', 'heightFt');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        suggest();
+        if (out.scrollIntoView) out.scrollIntoView({ behavior: document.body.classList.contains('shot') ? 'auto' : 'smooth', block: 'start' });
+      });
+
+      var PLACEHOLDER = '<p class="helper-placeholder">Answer the questions on the left, then select “See suggestion.”</p>';
+      var skipNextPageshowReset = false;
+
+      function resetPicker() {
+        if (!form || !out) return;
+        form.reset();
+        if (form.weight) form.weight.disabled = false;
+        if (form.heightFt) form.heightFt.disabled = false;
+        if (form.weightUnsure) form.weightUnsure.checked = false;
+        if (form.heightUnsure) form.heightUnsure.checked = false;
+        out.innerHTML = PLACEHOLDER;
+      }
+
+      function hasDeepLink(params) {
+        return !!(params.get('job') || params.get('access') || params.get('demo') === '1' ||
+          params.get('weight') || params.get('heightFt') || params.get('height') ||
+          params.get('reachFt') || params.get('weightUnsure') === '1' ||
+          params.get('heightUnsure') === '1' || params.get('load'));
+      }
+
+      function stripQuery() {
+        if (history.replaceState) {
+          history.replaceState(null, '', location.pathname + (location.hash || ''));
+        }
+      }
+
+      // Optional demo / deep links: ?demo=1 or ?job=&access=&weight=&unit=&heightFt=&reachFt=
+      // Older ?height=mid&load=moderate links still map to a rough numeric starting point.
+      // They fill the form on this first arrival only; the query is then removed so a
+      // refresh or a later visit to this page starts blank.
+      function consumeDeepLink() {
+        var params = new URLSearchParams(location.search);
+        if (!hasDeepLink(params)) return false;
+        ['job','access','unit','weight','heightFt','reachFt'].forEach(function (k) {
+          if (params.get(k) && form[k]) form[k].value = params.get(k);
+        });
+        if (params.get('weightUnsure') === '1' && form.weightUnsure) form.weightUnsure.checked = true;
+        if (params.get('heightUnsure') === '1' && form.heightUnsure) form.heightUnsure.checked = true;
+        if (params.get('height') && !params.get('heightFt') && form.heightFt) {
+          var h = params.get('height');
+          if (h === 'low') form.heightFt.value = '30';
+          else if (h === 'mid') form.heightFt.value = '50';
+          else if (h === 'high') form.heightFt.value = '160';
+          else if (parseNum(h) != null) form.heightFt.value = String(parseNum(h));
+        }
+        if (params.get('load') && !params.get('weight') && form.weight) {
+          var l = params.get('load');
+          if (l === 'moderate') { form.weight.value = '4000'; form.unit.value = 'lb'; }
+          else if (l === 'heavy') { form.weight.value = '25000'; form.unit.value = 'lb'; }
+        }
+        if (params.get('demo') === '1') {
+          form.job.value = form.job.value || 'hvac';
+          form.access.value = form.access.value || 'tight';
+          if (!form.weight.value && !form.weightUnsure.checked) {
+            form.weight.value = '4000';
+            form.unit.value = 'lb';
+          }
+          if (!form.heightFt.value && !form.heightUnsure.checked) form.heightFt.value = '50';
+          if (!form.reachFt.value) form.reachFt.value = '25';
+        }
+        if (form.weightUnsure) form.weight.disabled = form.weightUnsure.checked;
+        if (form.heightUnsure) form.heightFt.disabled = form.heightUnsure.checked;
+        suggest();
+        stripQuery();
+        return true;
+      }
+
+      // Start blank so the browser cannot restore an earlier visit, then apply a
+      // shareable link only for this first arrival.
+      resetPicker();
+      if (consumeDeepLink()) skipNextPageshowReset = true;
+
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+          skipNextPageshowReset = false;
+          resetPicker();
+          return;
+        }
+        if (skipNextPageshowReset) {
+          skipNextPageshowReset = false;
+          return;
+        }
+        resetPicker();
+      });
+
+    })();
+  </script>
+</body>
+</html>
