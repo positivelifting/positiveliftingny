@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Request a Lift Quote — Positive Lifting</title>
-  <meta name="description" content="Request a quote for a mobile crane or knuckleboom lift in New York City or New Jersey. Call or text 347-844-7160. This preview form does not send a request yet." />
+  <meta name="description" content="Request a quote for a mobile crane or knuckleboom lift in New York City or New Jersey. Call or text 347-844-7160." />
   <link rel="canonical" href="https://positiveliftingny.com/quote/" />
   <link rel="icon" href="../assets/web/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="../assets/web/favicon.png" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Positive Lifting" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Request a Lift Quote — Positive Lifting" />
-  <meta property="og:description" content="Request a quote for a mobile crane or knuckleboom lift in New York City or New Jersey. Call or text 347-844-7160. This preview form does not send a request yet." />
+  <meta property="og:description" content="Request a quote for a mobile crane or knuckleboom lift in New York City or New Jersey. Call or text 347-844-7160." />
   <meta property="og:url" content="https://positiveliftingny.com/quote/" />
   <meta property="og:image" content="https://positiveliftingny.com/assets/hero/livingston.jpg" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://positiveliftingny.com/#business","name":"Positive Lifting","legalName":"Longhorn Corp","url":"https://positiveliftingny.com/","logo":"https://positiveliftingny.com/assets/web/logo.png","image":"https://positiveliftingny.com/assets/hero/livingston.jpg","telephone":"+1-347-844-7160","sameAs":["https://positivelifting.com/","https://www.instagram.com/positive_liftingny/"],"areaServed":[{"@type":"City","name":"New York City"},{"@type":"AdministrativeArea","name":"Manhattan"},{"@type":"AdministrativeArea","name":"Brooklyn"},{"@type":"AdministrativeArea","name":"Queens"},{"@type":"AdministrativeArea","name":"Bronx"},{"@type":"AdministrativeArea","name":"Staten Island"},{"@type":"State","name":"New Jersey"}],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"address":{"@type":"PostalAddress","streetAddress":"20-08 119th Street","addressLocality":"Flushing","addressRegion":"NY","postalCode":"11356","addressCountry":"US"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://positiveliftingny.com/"},{"@type":"ListItem","position":2,"name":"Quote","item":"https://positiveliftingny.com/quote/"}]},{"@type":"WebPage","name":"Request a Lift Quote — Positive Lifting","url":"https://positiveliftingny.com/quote/","isPartOf":"https://positiveliftingny.com/","about":{"@id":"https://positiveliftingny.com/#business"}}]}</script>
@@ -55,7 +55,7 @@
       <div class="wrap">
         <p class="kicker">Request a lift quote</p>
         <h1>Tell us about the job.</h1>
-        <p class="lede">The more you can share about the load, the height, and the street, the faster the office can price a mobile crane or knuckleboom lift. This preview form does not send yet — call or text <a href="tel:+13478447160">347-844-7160</a> to reach the office now.</p>
+        <p class="lede">The more you can share about the load, the height, and the street, the faster the office can price a mobile crane or knuckleboom lift. Call or text <a href="tel:+13478447160">347-844-7160</a> to reach the office now.</p>
         <div class="hero-contact">
           <a class="btn btn-primary" href="tel:+13478447160">Call 347-844-7160</a>
           <a class="btn btn-ghost" href="https://wa.me/13478447160">WhatsApp</a>
@@ -64,7 +64,7 @@
     </section>
     <section class="quote" id="quote">
       <div class="wrap">
-        <form class="quote-card reveal" action="#" method="get" onsubmit="return false;">
+        <form class="quote-card reveal" action="#" method="post" enctype="multipart/form-data" novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="name">Name</label>
@@ -112,13 +112,13 @@
               <input id="photos" name="photos" type="file" accept="image/*" multiple />
               <label class="photo-drop" for="photos" id="photoDrop" tabindex="0">
                 <strong>Add photos</strong>
-                <span>Optional. In this preview they stay on your device and are not uploaded or sent.</span>
+                <span>Optional. Up to 5 photos, 15 MB total. They are sent with your request.</span>
               </label>
               <div class="photo-previews" id="photoPreviews" hidden></div>
             </div>
           </div>
-          <button class="btn btn-primary" type="button" id="quoteBtn">Request a lift quote</button>
-          <p class="form-note" id="formNote">This is a preview form and does not send a request yet.</p>
+          <button class="btn btn-primary" type="submit" id="quoteBtn">Request a lift quote</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite">Prefer to talk? Call or text 347-844-7160.</p>
         </form>
       </div>
     </section>
@@ -190,55 +190,10 @@
       }
 
 
-      var quoteBtn = document.getElementById('quoteBtn');
-      if (quoteBtn) {
-        quoteBtn.addEventListener('click', function () {
-          var note = document.getElementById('formNote');
-          note.textContent = "This is a preview form and does not send a request yet. Call or text 347-844-7160 and we’ll take the job details now.";
-          note.style.color = '#d6393a';
-        });
-      }
-      (function () {
-        var input = document.getElementById('photos');
-        var box = document.getElementById('photoPreviews');
-        if (!input || !box) return;
-        var store = [];
-        function paint() {
-          box.hidden = store.length === 0;
-          box.innerHTML = '';
-          store.forEach(function (item, i) {
-            var d = document.createElement('div');
-            d.className = 'thumb';
-            var img = document.createElement('img');
-            img.src = item.url;
-            img.alt = item.name || 'Selected photo';
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('aria-label', 'Remove photo');
-            b.textContent = '×';
-            b.addEventListener('click', function () {
-              URL.revokeObjectURL(item.url);
-              store.splice(i, 1);
-              paint();
-            });
-            d.appendChild(img);
-            d.appendChild(b);
-            box.appendChild(d);
-          });
-        }
-        input.addEventListener('change', function () {
-          Array.prototype.forEach.call(input.files || [], function (f) {
-            if (!f.type || f.type.indexOf('image/') !== 0) return;
-            if (store.length >= 6) return;
-            store.push({ name: f.name, url: URL.createObjectURL(f) });
-          });
-          input.value = '';
-          paint();
-        });
-      })();
 
     })();
   </script>
+  <script src="../assets/web/quote-form.js" defer></script>
   <script src="../assets/web/theme.js" defer></script>
 </body>
 </html>

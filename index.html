@@ -454,9 +454,9 @@
         <div class="quote-copy reveal">
           <p class="kicker">Request a lift quote</p>
           <h2>Tell us about the job.</h2>
-          <p class="section-lead">The more you can share about the load, the height, and the street, the faster we can price it. This preview form does not send yet — call or text <a href="tel:+13478447160">347-844-7160</a> to reach the office now.</p>
+          <p class="section-lead">The more you can share about the load, the height, and the street, the faster we can price it. Call or text <a href="tel:+13478447160">347-844-7160</a> to reach the office now.</p>
         </div>
-        <form class="quote-card reveal" action="#" method="get" onsubmit="return false;">
+        <form class="quote-card reveal" action="#" method="post" enctype="multipart/form-data" novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="name">Name</label>
@@ -504,13 +504,13 @@
               <input id="photos" name="photos" type="file" accept="image/*" multiple />
               <label class="photo-drop" for="photos" id="photoDrop" tabindex="0">
                 <strong>Add photos</strong>
-                <span>Optional. In this preview they stay on your device and are not uploaded or sent.</span>
+                <span>Optional. Up to 5 photos, 15 MB total. They are sent with your request.</span>
               </label>
               <div class="photo-previews" id="photoPreviews" hidden></div>
             </div>
           </div>
-          <button class="btn btn-primary" type="button" id="quoteBtn">Request a lift quote</button>
-          <p class="form-note" id="formNote">This is a preview form and does not send a request yet.</p>
+          <button class="btn btn-primary" type="submit" id="quoteBtn">Request a lift quote</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite">Prefer to talk? Call or text 347-844-7160.</p>
         </form>
       </div>
     </section>
@@ -582,58 +582,7 @@
         });
       });
 
-      document.getElementById('quoteBtn').addEventListener('click', function () {
-        var note = document.getElementById('formNote');
-        note.textContent = "This is a preview form and does not send a request yet. Call or text 347-844-7160 and we’ll take the job details now.";
-        note.style.color = '#d6393a';
-      });
 
-      var quoteBtn = document.getElementById('quoteBtn');
-      if (quoteBtn) {
-        quoteBtn.addEventListener('click', function () {
-          var note = document.getElementById('formNote');
-          note.textContent = "This is a preview form and does not send a request yet. Call or text 347-844-7160 and we’ll take the job details now.";
-          note.style.color = '#d6393a';
-        });
-      }
-      (function () {
-        var input = document.getElementById('photos');
-        var box = document.getElementById('photoPreviews');
-        if (!input || !box) return;
-        var store = [];
-        function paint() {
-          box.hidden = store.length === 0;
-          box.innerHTML = '';
-          store.forEach(function (item, i) {
-            var d = document.createElement('div');
-            d.className = 'thumb';
-            var img = document.createElement('img');
-            img.src = item.url;
-            img.alt = item.name || 'Selected photo';
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('aria-label', 'Remove photo');
-            b.textContent = '×';
-            b.addEventListener('click', function () {
-              URL.revokeObjectURL(item.url);
-              store.splice(i, 1);
-              paint();
-            });
-            d.appendChild(img);
-            d.appendChild(b);
-            box.appendChild(d);
-          });
-        }
-        input.addEventListener('change', function () {
-          Array.prototype.forEach.call(input.files || [], function (f) {
-            if (!f.type || f.type.indexOf('image/') !== 0) return;
-            if (store.length >= 6) return;
-            store.push({ name: f.name, url: URL.createObjectURL(f) });
-          });
-          input.value = '';
-          paint();
-        });
-      })();
 
 
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -753,6 +702,7 @@
       })();
     })();
   </script>
+  <script src="assets/web/quote-form.js" defer></script>
   <script src="assets/web/theme.js" defer></script>
 </body>
 </html>

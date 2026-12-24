@@ -2447,3 +2447,19 @@ html[data-theme="dark"] .quote-card .photo-drop:hover,
 html[data-theme="dark"] .quote-card .photo-drop:focus { background: #14161a; border-color: var(--red); }
 html[data-theme="dark"] .quote-card .photo-drop span { color: #94a3b8; }
 html[data-theme="dark"] .quote-card .form-note { color: #94a3b8; }
+
+/* Quote form status */
+.quote-card { position: relative; }
+.form-note.is-sending { font-weight: 600; }
+.form-note.is-ok, .form-note.is-error {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.form-note.is-ok { color: #14532d; background: #dcfce7; border: 1px solid #86efac; }
+.form-note.is-error { color: #7f1d1d; background: #fee2e2; border: 1px solid #fca5a5; }
+[data-theme="dark"] .form-note.is-ok { color: #bbf7d0; background: rgba(22, 101, 52, 0.35); border-color: #22c55e; }
+[data-theme="dark"] .form-note.is-error { color: #fecaca; background: rgba(153, 27, 27, 0.35); border-color: #ef4444; }
+.quote-card .btn[disabled] { opacity: 0.7; cursor: progress; }
